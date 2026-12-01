@@ -1,8 +1,6 @@
 <a id="project-overview-added"></a>
 
-[프로젝트 안내](#project-overview-added) · [기존 README 전체 내용](#original-readme-preserved)
-
-# Workout REST API
+# 운동 기록 REST API
 
 **운동 기록의 생성·조회·수정·삭제를 구현한 Spring Boot 개인 학습 프로젝트입니다.**
 
