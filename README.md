@@ -10,9 +10,9 @@ Controller → Service → Repository로 역할을 나누고, JPA와 H2를 사�
 
 ## API 시연
 
-<a href="docs/images/spring-workout-api-demo.gif"><img src="docs/images/spring-workout-api-demo.gif" width="720" alt="컴파일한 Spring 운동 기록 API의 생성 조회 수정 삭제 흐름"></a>
+<a href="https://cdn.jsdelivr.net/gh/unknownamed/Implementing-a-simple-REST-API-with-Spring-Boot@0d50fed96683097677f5321ef5b87b52796c2771/docs/demo/playback.mp4"><img src="docs/images/spring-workout-api-demo.gif" width="720" alt="컴파일한 Spring 운동 기록 API의 생성 조회 수정 삭제 흐름"></a>
 
-[시연 영상 재생](docs/demo/playback.mp4)
+[시연 영상 재생](https://cdn.jsdelivr.net/gh/unknownamed/Implementing-a-simple-REST-API-with-Spring-Boot@0d50fed96683097677f5321ef5b87b52796c2771/docs/demo/playback.mp4)
 
 Java 17과 Gradle Wrapper로 JAR를 빌드하고 실행한 뒤, 실제 HTTP 요청·응답을 16:9 GIF로 정리했습니다. 초기 조회 → 생성(201) → 목록 조회 → 수정 → 상세 조회 → 삭제(204) → 빈 목록 확인 흐름입니다.
 
