@@ -24,6 +24,12 @@ Java 17과 Gradle Wrapper로 JAR를 빌드하고 실행한 뒤, 실제 HTTP 요�
 
 > 기존 Postman 실행 기록입니다. 여러 메서드의 요청·응답 화면은 학습 기록에서 확인할 수 있습니다.
 
+## 운동 한 건을 생성하고 일부 값만 바로잡기
+
+운동 기록에는 날짜·종류와 함께 무게, 세트, 반복 수, 거리, 시간 등이 들어갈 수 있습니다. 중량 운동을 기록한 뒤 반복 수를 잘못 적은 사실을 발견하면, 클라이언트는 처음 응답에서 받은 ID를 사용해 해당 한 건을 수정합니다. 전체 목록을 다시 보내거나 다른 운동 기록을 함께 바꿀 필요가 없습니다.
+
+요청은 `/api/workouts`의 컨트롤러에서 시작합니다. 생성 요청은 서비스가 엔티티를 만들고 저장한 뒤 응답 DTO로 돌려주며 HTTP 상태는 `201`입니다. 수정은 `PATCH /api/workouts/{id}`로, 삭제는 같은 ID의 `DELETE`로 처리합니다. 삭제 성공 응답은 본문 없이 `204`입니다. 위 시연의 생성 응답 ID를 뒤의 상세 조회·수정 요청과 대조하면 모두 같은 기록을 다룬다는 것을 확인할 수 있습니다. [컨트롤러](src/main/java/com/unknown/crud/controller/WorkoutApiController.java) · [서비스](src/main/java/com/unknown/crud/service/WorkoutService.java) · [기록 엔티티](src/main/java/com/unknown/crud/entity/WorkoutRecord.java)
+
 ## API 구성
 
 기본 URL: `http://localhost:8080/api/workouts`
