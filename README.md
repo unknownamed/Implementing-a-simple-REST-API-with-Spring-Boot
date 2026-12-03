@@ -8,7 +8,7 @@ Controller → Service → Repository로 역할을 나누고, JPA와 H2를 사�
 
 <img src="docs/images/spring-workout-api-demo.gif" width="720" alt="컴파일한 Spring 운동 기록 API의 생성 조회 수정 삭제 흐름">
 
-[시연 영상 재생](https://cdn.jsdelivr.net/gh/unknownamed/Implementing-a-simple-REST-API-with-Spring-Boot@0d50fed96683097677f5321ef5b87b52796c2771/docs/demo/playback.mp4)
+[시연 영상 재생](https://cdn.jsdelivr.net/gh/unknownamed/Implementing-a-simple-REST-API-with-Spring-Boot@79125e5c8acada2df389be45314ce40fa4238a96/docs/demo/playback.mp4)
 
 Java 17과 Gradle Wrapper로 JAR를 빌드하고 실행한 뒤, 실제 HTTP 요청·응답을 16:9 GIF로 정리했습니다. 초기 조회 → 생성(201) → 목록 조회 → 수정 → 상세 조회 → 삭제(204) → 빈 목록 확인 흐름입니다.
 
@@ -82,7 +82,7 @@ sh ./gradlew bootRun
 
 ### 현재 구현 범위
 
-PATCH도 DTO의 모든 필드를 엔티티에 대입하므로 **생략한 필드가 null로 바뀔 수 있습니다**. 기존 값을 유지하려면 필요한 값을 함께 보내야 합니다. 요청 검증과 없는 ID의 예외를 4xx 응답으로 변환하는 처리는 추가 보완이 필요합니다.
+시연에서는 달리기 5 km·30분을 기록하고 `{"durationMinutes":28}`만 보냅니다. 응답과 상세 재조회 모두 5 km·28분이며 날짜와 운동 종류도 유지됩니다. 선택 필드에 명시적으로 `null`을 보내면 해당 값이 지워집니다. 필수 날짜나 종류를 `null`로 바꾸려는 요청에는 400을 반환합니다. 없는 ID의 오류 응답 처리는 추가 보완이 필요합니다.
 
 ## 구조
 

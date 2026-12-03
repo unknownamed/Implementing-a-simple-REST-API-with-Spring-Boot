@@ -9,7 +9,7 @@
 java -jar build/libs/CRUD-0.0.1-SNAPSHOT.jar --server.port=18080
 ```
 
-캡처에는 로컬 H2 메모리 DB와 `http://127.0.0.1:18080`을 사용했습니다.
+캡처에는 매번 새 로컬 포트와 H2 메모리 DB를 사용했습니다. 위 명령에서는 18080을 사용합니다.
 
 ## 확인한 요청
 
@@ -18,9 +18,9 @@ java -jar build/libs/CRUD-0.0.1-SNAPSHOT.jar --server.port=18080
 | 1 | GET `/api/workouts` | 200, 빈 배열 |
 | 2 | POST `/api/workouts` | 201, 새 ID 및 거리 5.0 |
 | 3 | GET `/api/workouts` | 200, 생성한 기록 1개 |
-| 4 | PATCH `/api/workouts/{id}` | 200, 거리 8.0 / 시간 48 |
+| 4 | PATCH `/api/workouts/{id}` | 200, 거리 5.0 유지 / 시간 30 → 28분 |
 | 5 | GET `/api/workouts/{id}` | 200, 변경 값 유지 |
 | 6 | DELETE `/api/workouts/{id}` | 204, 응답 본문 없음 |
 | 7 | GET `/api/workouts` | 200, 빈 배열 |
 
-생성과 수정에 사용한 필드는 `workoutDate`, `workoutType`, `distanceKm`, `durationMinutes`입니다. 현재 PATCH 구현에 맞춰 수정할 때 날짜와 운동 종류도 함께 전송했습니다. Java 소스와 빌드 설정은 변경하지 않았습니다.
+생성에는 날짜·종류·거리·시간을 보냈고, 수정에는 `{"durationMinutes":28}`만 보냈습니다. 다음 상세 조회에서도 날짜·종류·거리와 바뀐 시간이 유지됐습니다.
