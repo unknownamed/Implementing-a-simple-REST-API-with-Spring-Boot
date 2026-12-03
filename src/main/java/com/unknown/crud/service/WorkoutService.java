@@ -13,6 +13,7 @@ import tools.jackson.core.JacksonException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -28,6 +29,7 @@ public class WorkoutService {
     //@Service가 사용하는 것은 Entity자체가 아니라 dto라 반환타입이 Response임
     @Transactional
     public WorkoutDto.Response createWorkout(WorkoutDto.CreateRequest request) {
+        requireDateAndType(request.getWorkoutDate(), request.getWorkoutType());
 
         //record 사용자가 직접 넣은 data -> ID값 존재X
         //빌드 패턴 - Entity에 만들어 놓은 @builder이 붙은 생성자를 사용해서 앞에 .workoutDate라고 이름표를 달아서  직관성, 순서X, 안쓴값 자동 NULL
@@ -52,8 +54,7 @@ public class WorkoutService {
     //Update - 저장 데이터 수정
     @Transactional
     public WorkoutDto.Response updateWorkout(Long id, ObjectNode patch) {
-        WorkoutRecord record = workoutRecordRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("해당 기록 없음. ID: " + id));//에러 이름표 + 설명문
+        WorkoutRecord record = findWorkout(id);
 
         WorkoutDto.UpdateRequest request = new WorkoutDto.UpdateRequest(record);
         try {
@@ -61,9 +62,7 @@ public class WorkoutService {
         } catch (JacksonException error) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "운동 기록의 필드 형식을 확인해주세요.", error);
         }
-        if (request.getWorkoutDate() == null || request.getWorkoutType() == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "운동 날짜와 종류는 필수입니다.");
-        }
+        requireDateAndType(request.getWorkoutDate(), request.getWorkoutType());
 
         record.update(
                 request.getWorkoutDate(),
@@ -88,8 +87,7 @@ public class WorkoutService {
     //Delete - 단일 데이터 삭제
     @Transactional
     public void deleteWorkout(Long id) {
-        WorkoutRecord record = workoutRecordRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("해당 기록 없음. ID: " + id));
+        WorkoutRecord record = findWorkout(id);
 
         workoutRecordRepository.delete(record);
     }
@@ -105,9 +103,19 @@ public class WorkoutService {
     //Read - 단일 record 조회
     @Transactional(readOnly = true)
     public WorkoutDto.Response getWorkout(Long id) {
-        WorkoutRecord record = workoutRecordRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("해당 기록 없음. ID: " + id));
+        WorkoutRecord record = findWorkout(id);
 
         return new WorkoutDto.Response(record);
+    }
+
+    private WorkoutRecord findWorkout(Long id) {
+        return workoutRecordRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "운동 기록을 찾을 수 없습니다."));
+    }
+
+    private void requireDateAndType(LocalDate date, String type) {
+        if (date == null || type == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "운동 날짜와 종류는 필수입니다.");
+        }
     }
 }

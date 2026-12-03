@@ -38,4 +38,15 @@ class WorkoutPatchTest {
             workouts.deleteWorkout(id);
         }
     }
+
+    @Test
+    void reportsMissingInputAndMissingRecord() {
+        var incomplete = new WorkoutDto.CreateRequest();
+        incomplete.setWorkoutType("RUN");
+        var invalid = assertThrows(ResponseStatusException.class, () -> workouts.createWorkout(incomplete));
+        assertEquals(400, invalid.getStatusCode().value());
+
+        var missing = assertThrows(ResponseStatusException.class, () -> workouts.getWorkout(-1L));
+        assertEquals(404, missing.getStatusCode().value());
+    }
 }
