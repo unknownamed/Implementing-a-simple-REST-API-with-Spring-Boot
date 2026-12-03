@@ -7,6 +7,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
+import tools.jackson.core.JacksonException;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -15,6 +21,7 @@ import java.util.stream.Collectors;
 public class WorkoutService {
 
     //sql용 객체
+    private final ObjectMapper objectMapper;
     private final WorkoutRecordRepository workoutRecordRepository;
 
     //Create - 입력 데이터 저장
@@ -44,9 +51,19 @@ public class WorkoutService {
 
     //Update - 저장 데이터 수정
     @Transactional
-    public WorkoutDto.Response updateWorkout(Long id, WorkoutDto.UpdateRequest request) {
+    public WorkoutDto.Response updateWorkout(Long id, ObjectNode patch) {
         WorkoutRecord record = workoutRecordRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("해당 기록 없음. ID: " + id));//에러 이름표 + 설명문
+
+        WorkoutDto.UpdateRequest request = new WorkoutDto.UpdateRequest(record);
+        try {
+            objectMapper.readerForUpdating(request).readValue(patch);
+        } catch (JacksonException error) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "운동 기록의 필드 형식을 확인해주세요.", error);
+        }
+        if (request.getWorkoutDate() == null || request.getWorkoutType() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "운동 날짜와 종류는 필수입니다.");
+        }
 
         record.update(
                 request.getWorkoutDate(),

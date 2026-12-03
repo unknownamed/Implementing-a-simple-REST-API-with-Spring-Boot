@@ -35,6 +35,16 @@ public class WorkoutDto {
 
         private Double distanceKm;
         private Integer durationMinutes;
+
+        public UpdateRequest(WorkoutRecord record) {
+            this.workoutDate = record.getWorkoutDate();
+            this.workoutType = record.getWorkoutType();
+            this.weight = record.getWeight();
+            this.sets = record.getSets();
+            this.reps = record.getReps();
+            this.distanceKm = record.getDistanceKm();
+            this.durationMinutes = record.getDurationMinutes();
+        }
     }
 
     //Entiy(DB) -> Dto

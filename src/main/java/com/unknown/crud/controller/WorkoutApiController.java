@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import tools.jackson.databind.node.ObjectNode;
 
 @RestController//Rest Api 입구
 @RequestMapping("/api/workouts")// URL 매핑
@@ -45,7 +46,7 @@ public class WorkoutApiController {
 
     //수정 (PATCH) - 부분 수정에 적합
     @PatchMapping("/{id}")
-    public ResponseEntity<WorkoutDto.Response> update(@PathVariable Long id, @RequestBody WorkoutDto.UpdateRequest request) {
+    public ResponseEntity<WorkoutDto.Response> update(@PathVariable Long id, @RequestBody ObjectNode request) {
         WorkoutDto.Response response = workoutService.updateWorkout(id, request);
 
         return ResponseEntity.ok(response);
