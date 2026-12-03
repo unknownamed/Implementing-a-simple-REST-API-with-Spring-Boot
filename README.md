@@ -4,10 +4,6 @@
 
 Controller → Service → Repository로 역할을 나누고, JPA와 H2를 사용해 데이터를 저장합니다. 요청·응답 DTO와 HTTP 상태 코드를 Postman으로 확인한 과정을 기록했습니다.
 
-`Java 17` · `Spring Boot 4.0.5` · `Spring Data JPA` · `H2` · `Gradle` · `Lombok`
-
-[전체 학습 기록과 Postman 화면](LEARNING-NOTES.md) · [API Controller](src/main/java/com/unknown/crud/controller/WorkoutApiController.java)
-
 ## API 시연
 
 <img src="docs/images/spring-workout-api-demo.gif" width="720" alt="컴파일한 Spring 운동 기록 API의 생성 조회 수정 삭제 흐름">
@@ -17,6 +13,10 @@ Controller → Service → Repository로 역할을 나누고, JPA와 H2를 사�
 Java 17과 Gradle Wrapper로 JAR를 빌드하고 실행한 뒤, 실제 HTTP 요청·응답을 16:9 GIF로 정리했습니다. 초기 조회 → 생성(201) → 목록 조회 → 수정 → 상세 조회 → 삭제(204) → 빈 목록 확인 흐름입니다.
 
 [빌드 명령과 실행 환경](docs/demo-capture.md)
+
+`Java 17` · `Spring Boot 4.0.5` · `Spring Data JPA` · `H2` · `Gradle` · `Lombok`
+
+[전체 학습 기록과 Postman 화면](LEARNING-NOTES.md) · [API Controller](src/main/java/com/unknown/crud/controller/WorkoutApiController.java)
 
 ## 요청·응답 미리보기
 
