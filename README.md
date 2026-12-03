@@ -10,7 +10,7 @@ Controller → Service → Repository로 역할을 나누고, JPA와 H2를 사�
 
 ## API 시연
 
-<a href="https://cdn.jsdelivr.net/gh/unknownamed/Implementing-a-simple-REST-API-with-Spring-Boot@0d50fed96683097677f5321ef5b87b52796c2771/docs/demo/playback.mp4"><img src="docs/images/spring-workout-api-demo.gif" width="720" alt="컴파일한 Spring 운동 기록 API의 생성 조회 수정 삭제 흐름"></a>
+<img src="docs/images/spring-workout-api-demo.gif" width="720" alt="컴파일한 Spring 운동 기록 API의 생성 조회 수정 삭제 흐름">
 
 [시연 영상 재생](https://cdn.jsdelivr.net/gh/unknownamed/Implementing-a-simple-REST-API-with-Spring-Boot@0d50fed96683097677f5321ef5b87b52796c2771/docs/demo/playback.mp4)
 
