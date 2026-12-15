@@ -4,7 +4,7 @@
 
 <img src="docs/images/spring-workout-api-demo.gif" width="720" alt="운동 기록 API의 생성, 조회, 수정, 삭제 요청과 응답 시연">
 
-[시연 영상 재생](https://cdn.jsdelivr.net/gh/unknownamed/Implementing-a-simple-REST-API-with-Spring-Boot@79125e5c8acada2df389be45314ce40fa4238a96/docs/demo/playback.mp4) · [빌드 명령과 캡처 환경](docs/demo-capture.md)
+[시연 영상 재생](https://cdn.jsdelivr.net/gh/unknownamed/Implementing-a-simple-REST-API-with-Spring-Boot@35c056720696110a3a2e77659b64c958bbac23fc/docs/demo/playback.mp4) · [빌드 명령과 캡처 환경](docs/demo-capture.md)
 
 `Java 17` · `Spring Boot 4.0.5` · `Spring Data JPA` · `H2` · `Gradle` · `Lombok`
 

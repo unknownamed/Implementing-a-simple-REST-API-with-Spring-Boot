@@ -2,11 +2,11 @@
 
 README의 GIF와 영상은 이 저장소를 빌드해 로컬에서 실행하고, 실제로 보낸 요청과 응답을 녹화한 것입니다.
 
-- 빌드와 실행: 저장소의 Gradle Wrapper로 jar를 만들고 Java 21로 실행했습니다.
+- 빌드와 실행: 저장소의 Gradle Wrapper로 JAR를 만들어 실행했습니다. 프로젝트 기준은 JDK 17이고, 이 녹화는 Java 21에서 실행했습니다.
 
-  ```bash
-  ./gradlew bootJar
-  java -jar build/libs/*.jar
+  ```powershell
+  .\gradlew.bat --no-daemon bootJar
+  java -jar build/libs/CRUD-0.0.1-SNAPSHOT.jar --server.port=18080
   ```
 
 - 데이터: H2 메모리 DB를 씁니다. 녹화 전에 API로 운동 기록 2개(달리기, 스쿼트)를 넣었습니다.
